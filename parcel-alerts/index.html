@@ -9,6 +9,7 @@
   <style>
     .product-page .hero { grid-template-columns: 1fr; padding: clamp(1.5rem, 4vw, 3rem); }
     .product-page .hero h1 { max-width: none; }
+    .product-page .hero .lead + .lead { margin-block-start: .5rem; }
     .mode-card .availability { margin-block: .75rem .4rem; color: var(--amber); font-weight: 700; }
     .mode-card .status-note { margin-block-end: .8rem; }
     .mode-card details, .faq details { border-block-start: 1px solid var(--line); padding-block: .75rem; }
@@ -43,7 +44,8 @@
     <section class="hero" aria-labelledby="product-title">
       <div class="hero-copy">
         <h1 id="product-title">מעקב ערכות לימוד במייל</h1>
-        <p class="lead">המעקב פועל בגיליון Google Sheets ושולח מייל כשהמשלוח משתנה או מוכן לאיסוף. את ההתקנה עושים במחשב.</p>
+        <p class="lead">המעקב פועל בגיליון Google Sheets ושולח מייל כשסטטוס המשלוח משתנה או מוכן לאיסוף.</p>
+        <p class="lead">את ההתקנה הראשונית עושים במחשב.</p>
       </div>
     </section>
 
