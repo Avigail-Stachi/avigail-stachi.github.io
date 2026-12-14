@@ -3,56 +3,178 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="התראות במייל על משלוחי ערכות לימוד מהאוניברסיטה הפתוחה ועל משלוחים במעקב ידני.">
+  <meta name="description" content="עדכונים במייל על משלוחי ערכות לימוד מהאו״פ ועל משלוחים במעקב ידני.">
   <title>מעקב ערכות לימוד במייל</title>
   <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    .product-page .hero { grid-template-columns: 1fr; padding: clamp(1.5rem, 4vw, 3rem); }
+    .product-page .hero h1 { max-width: none; }
+    .mode-card .availability { margin-block: .75rem .4rem; color: var(--amber); font-weight: 700; }
+    .mode-card .status-note { margin-block-end: .8rem; }
+    .mode-card details, .faq details { border-block-start: 1px solid var(--line); padding-block: .75rem; }
+    .mode-card ol { margin-block-end: 0; padding-inline-start: 1.25rem; }
+    .mode-card li + li { margin-block-start: .35rem; }
+    .product-page summary { cursor: pointer; font-weight: 700; }
+    .product-page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .faq details p { margin-block: .5rem 0; }
+    .copy-query { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-inline-start: .4rem; padding: .3rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--accent); cursor: pointer; vertical-align: middle; }
+    .copy-query svg { width: 1.2rem; height: 1.2rem; }
+    .copy-query:hover { background: var(--accent-soft); }
+    .copy-status { display: inline-block; margin-inline-start: .4rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#content">מעבר לתוכן</a>
   <header class="site-header">
     <div class="site-width header-inner">
-      <a class="site-name" href="/parcel-alerts">
+      <a class="site-name" href="/parcel-alerts/">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
         מעקב ערכות לימוד במייל
       </a>
-      <nav aria-label="ניווט במעקב ערכות לימוד"><a href="/parcel-alerts" aria-current="page">על הכלי</a><a href="/parcel-alerts/privacy">מדיניות פרטיות</a><a href="/parcel-alerts/terms">תנאי שימוש</a></nav>
+      <nav aria-label="מידע ותמיכה">
+        <a href="#updates">עדכונים</a>
+        <a href="/parcel-alerts/privacy/">מדיניות פרטיות</a>
+        <a href="/parcel-alerts/terms/">תנאי שימוש</a>
+        <a href="/parcel-alerts/support/">תמיכה</a>
+      </nav>
     </div>
   </header>
   <main id="content" class="site-width product-page">
     <section class="hero" aria-labelledby="product-title">
       <div class="hero-copy">
-        <p class="availability">הכלי נמצא בבדיקות</p>
         <h1 id="product-title">מעקב ערכות לימוד במייל</h1>
-        <p class="lead">עדכונים על מצב המשלוח ועל הזמן שנותר לאיסוף, ישירות לתיבת המייל.</p>
-      </div>
-      <div class="parcel-illustration" aria-hidden="true">
-        <div class="parcel-box"><span></span></div>
-        <div class="mail-icon"><span></span></div>
+        <p class="lead">המעקב פועל בגיליון Google Sheets ושולח מייל כשהמשלוח משתנה או מוכן לאיסוף. את ההתקנה עושים במחשב.</p>
       </div>
     </section>
+
     <section class="mode-section" aria-labelledby="modes">
-      <h2 id="modes">איך המעקב עובד?</h2>
+      <h2 id="modes">בחירת מסלול</h2>
       <div class="mode-grid">
-        <article class="mode-card">
-          <h3>מעקב אוטומטי מהאוניברסיטה הפתוחה</h3>
-          <p>הסקריפט מאתר ב-Gmail הודעות משלוח מהאוניברסיטה הפתוחה, מחלץ את מספר המעקב ופרטי הקורס ובודק את המשלוח מול דואר ישראל. נשלח מייל כשמצב המשלוח משתנה או כשמספר ימי האיסוף שנותרו יורד.</p>
+        <article class="mode-card" aria-labelledby="automatic">
+          <h3 id="automatic">מעקב אוטומטי לערכות מהאו״פ</h3>
+          <p>המעקב מחפש ב-Gmail מיילים על משלוחי האו״פ ושולח עדכונים. פרטי הקורס יופיעו במייל אם זוהו.</p>
+          <p class="availability">הכלי נמצא בבדיקות</p>
+          <p class="status-note">נפרסם כאן קישור כשאפשר יהיה להתקין.</p>
+          <p><strong>חשוב:</strong> <code dir="ltr">gmail.readonly</code> מאפשרת לקרוא את כל תיבת Gmail. בפועל, הכלי מחפש רק מיילים מהשולח <bdi dir="ltr">do-not-reply@openu.ac.il</bdi> עם הנושא ״ערכת הלימוד שלך בדרכה אל סניף הדואר״. הוא קורא את גוף המייל רק אם השולח והנושא מתאימים.</p>
+          <details>
+            <summary>מה עושים אחרי שיופיע קישור?</summary>
+            <ol>
+              <li>פותחים את הקישור במחשב ובוחרים את חשבון Google שאליו מגיעים מיילי המשלוח.</li>
+              <li>יוצרים עותק פרטי. קוראים את מסך ההרשאות וממשיכים רק אם ההרשאות מתאימות. בתפריט <strong>מעקב ערכות לימוד</strong> בוחרים <strong>1. בדיקת התקנה בחשבון שלי</strong>.</li>
+              <li>אחרי שמייל הבדיקה מגיע, בוחרים <strong>2. הפעלת מעקב אחרי קבלת מייל הבדיקה</strong>. ב<strong>מצב המערכת</strong> אפשר לראות שהמעקב פעיל.</li>
+            </ol>
+          </details>
         </article>
-        <article class="mode-card">
-          <h3>מעקב ידני לפי מספר משלוח</h3>
-          <p>מוסיפים מספר מעקב בגיליון פרטי, גם עבור משלוחים שאינם מהאוניברסיטה הפתוחה. הסקריפט בודק את מצב המשלוח ושולח עדכונים במייל. המסלול הידני אינו דורש הרשאת קריאה ל-Gmail.</p>
+
+        <article class="mode-card" aria-labelledby="manual">
+          <h3 id="manual">מעקב ידני לפי מספר משלוח</h3>
+          <p>מתאים גם למשלוחים שלא קשורים לאו״פ. מזינים את מספר המעקב פעם אחת ומקבלים עדכונים במייל. לא נדרשת הרשאת קריאה ל-Gmail.</p>
+          <p class="availability">הכלי נמצא בבדיקות</p>
+          <p class="status-note">נפרסם כאן קישור כשאפשר יהיה להתקין.</p>
+          <details>
+            <summary>מה עושים אחרי שיופיע קישור?</summary>
+            <ol>
+              <li>פותחים את הקישור במחשב ויוצרים עותק פרטי בחשבון שבו רוצים לקבל עדכונים.</li>
+              <li>בלשונית <strong>התחלה</strong>, מדביקים בתא <code dir="ltr">B11</code> את מספר המעקב. לדוגמה בלבד: <code dir="ltr">AA000000000IL</code>.</li>
+              <li>בתפריט <strong>מעקב משלוחים ידני</strong> בוחרים <strong>1. בדיקת התקנה</strong>. אחרי שמייל הבדיקה מגיע, בוחרים <strong>2. הפעלת בדיקה כל שעה</strong>.</li>
+              <li>כדי לבדוק שהמעקב פועל, בוחרים <strong>מצב המערכת</strong>.</li>
+            </ol>
+          </details>
         </article>
       </div>
     </section>
-    <div class="action-links">
-      <a class="action-link" href="/parcel-alerts/privacy">מדיניות פרטיות</a>
-      <a class="action-link" href="/parcel-alerts/terms">תנאי שימוש</a>
-    </div>
+
+    <section id="updates" class="mode-section" aria-labelledby="updates-title">
+      <h2 id="updates-title">עדכונים</h2>
+      <p>כשיהיה עדכון, נכתוב כאן מה השתנה ונוסיף קישור לעותק החדש.</p>
+      <details>
+        <summary>איך עוברים לגרסה החדשה?</summary>
+        <p>לפני שמתקינים את העותק החדש, צריך לכבות את המעקב בעותק הישן.</p>
+        <p>לא מוצאים את הגיליון הישן? חפשו בשורת החיפוש במייל אחד מהנושאים האלה:</p>
+        <ul>
+          <li>אוטומטי: <code dir="rtl">מייל הבדיקה הגיע - נשאר רק להפעיל את המעקב</code> <button class="copy-query" type="button" aria-label="העתקת נושא האימייל האוטומטי" title="העתקת נושא האימייל האוטומטי" data-copy-query="מייל הבדיקה הגיע - נשאר רק להפעיל את המעקב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg></button><span class="copy-status" aria-live="polite"></span></li>
+          <li>ידני: <code dir="rtl">בדיקת המשלוח הצליחה - אפשר להפעיל את המעקב</code> <button class="copy-query" type="button" aria-label="העתקת נושא האימייל הידני" title="העתקת נושא האימייל הידני" data-copy-query="בדיקת המשלוח הצליחה - אפשר להפעיל את המעקב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg></button><span class="copy-status" aria-live="polite"></span></li>
+        </ul>
+        <ol>
+          <li>פתחו את המייל ולחצו על הקישור <strong>הגיליון האישי</strong>.</li>
+          <li>בתפריט <strong>מעקב ערכות לימוד</strong> או <strong>מעקב משלוחים ידני</strong>, בחרו <strong>כיבוי המעקב</strong>.</li>
+          <li>חזרו לעמוד הזה, פתחו את קישור העותק החדש וצרו עותק פרטי. בדקו אותו ורק אז הפעילו את המעקב.</li>
+        </ol>
+        <p>היסטוריית המעקב נשארת בעותק הישן. במסלול הידני צריך להזין את מספרי המעקב מחדש בעותק החדש.</p>
+      </details>
+    </section>
+
+    <section class="mode-section faq" aria-labelledby="help">
+      <h2 id="help">שאלות נפוצות</h2>
+      <details>
+        <summary>מתי אקבל מייל?</summary>
+        <p>הגיליון בודק בערך פעם בשעה, גם כשהוא סגור. יגיע מייל כשהסטטוס משתנה, כשמספר ימי האיסוף יורד, או אם החבילה כבר מחכה לאיסוף בבדיקה הראשונה. אם הסטטוס ומספר הימים משתנים יחד, יגיע מייל אחד. בלי שינוי, אין תזכורת.</p>
+      </details>
+      <details>
+        <summary>לא רואים את התפריט?</summary>
+        <p>פתחו את העותק הפרטי בדפדפן במחשב, בחשבון שבו יצרתם אותו, ורעננו את הגיליון. התפריט לא מופיע באפליקציית Sheets בטלפון או באייפד.</p>
+      </details>
+      <details>
+        <summary>לא הגיע מייל או שהמשלוח עוד לא מופיע?</summary>
+        <p>בדקו את <strong>מצב המערכת</strong> ואת <a href="https://mail.google.com/mail/#spam">תיקיית הספאם ב-Gmail</a>. אם המשלוח עדיין לא מופיע ב<a href="https://doar.israelpost.co.il/deliverytracking">אתר דואר ישראל</a>, חכו לעדכון מהדואר.</p>
+      </details>
+      <details>
+        <summary>איך מוסיפים או מסירים משלוח ידני?</summary>
+        <p>כדי להוסיף, הדביקו מספר חדש בתא <code dir="ltr">B11</code> ובחרו <strong>הוספת מספר המעקב המוזן</strong>. ההודעה <strong>מספר המעקב נשמר</strong> מאשרת שהמספר נקלט. מסירה או החזרה מפסיקות את המעקב אחרי אותו משלוח. מחיקה מוקדמת דרך <strong>כיבוי ומחיקת נתוני המעקב</strong> מוחקת את כל המשלוחים בעותק.</p>
+      </details>
+      <details>
+        <summary>איך עוצרים את המעקב או מבטלים הרשאה?</summary>
+        <p>בתפריט הגיליון בחרו <strong>כיבוי המעקב</strong> כדי לעצור, או <strong>כיבוי ומחיקת נתוני המעקב</strong> כדי למחוק. כדי לבטל הרשאה, היכנסו ל<a href="https://myaccount.google.com/connections">חיבורים בחשבון Google</a> והסירו את החיבור. כדי לחדש הרשאה, בחרו בדיקת התקנה בגיליון ואשרו רק הרשאות שמתאימות לכם.</p>
+      </details>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="site-width footer-inner">
-      <p>פרויקט עצמאי לסטודנטים של האוניברסיטה הפתוחה</p>
-      <nav aria-label="מידע נוסף"><a href="/parcel-alerts" aria-current="page">על הכלי</a><a href="/parcel-alerts/privacy">מדיניות פרטיות</a><a href="/parcel-alerts/terms">תנאי שימוש</a></nav>
+      <nav aria-label="קישורים נוספים">
+        <a href="/parcel-alerts/privacy/">מדיניות פרטיות</a>
+        <a href="/parcel-alerts/terms/">תנאי שימוש</a>
+        <a href="/parcel-alerts/support/">תמיכה</a>
+      </nav>
     </div>
   </footer>
+  <script>
+    function copyQueryWithFallback(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.insetInlineStart = '0';
+      field.style.top = '0';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } catch (error) {
+        return false;
+      } finally {
+        field.remove();
+      }
+    }
+
+    document.querySelectorAll('.copy-query').forEach(button => {
+      button.addEventListener('click', async () => {
+        const status = button.parentElement.querySelector('.copy-status');
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(button.dataset.copyQuery);
+            copied = true;
+          }
+        } catch (error) {
+          copied = false;
+        }
+        if (!copied) copied = copyQueryWithFallback(button.dataset.copyQuery);
+        status.textContent = copied
+          ? 'הנושא הועתק. הדביקו אותו בשורת החיפוש במייל.'
+          : 'לא הצלחנו להעתיק. אפשר לסמן את הנושא ולהעתיק אותו ידנית.';
+      });
+    });
+  </script>
 </body>
 </html>
