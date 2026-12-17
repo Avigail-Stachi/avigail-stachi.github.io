@@ -9,9 +9,7 @@
   <style>
     .product-page .hero { grid-template-columns: 1fr; padding: clamp(1.5rem, 4vw, 3rem); }
     .product-page .hero h1 { max-width: none; }
-    .product-page .hero .lead + .lead { margin-block-start: .5rem; }
     .mode-card .availability { margin-block: .75rem .4rem; color: var(--amber); font-weight: 700; }
-    .mode-card .status-note { margin-block-end: .8rem; }
     .mode-card details, .faq details { border-block-start: 1px solid var(--line); padding-block: .75rem; }
     .mode-card ol { margin-block-end: 0; padding-inline-start: 1.25rem; }
     .mode-card li + li { margin-block-start: .35rem; }
@@ -44,8 +42,7 @@
     <section class="hero" aria-labelledby="product-title">
       <div class="hero-copy">
         <h1 id="product-title">מעקב ערכות לימוד במייל</h1>
-        <p class="lead">המעקב פועל בגיליון Google Sheets ושולח מייל כשסטטוס המשלוח משתנה או מוכן לאיסוף.</p>
-        <p class="lead">את ההתקנה הראשונית עושים במחשב.</p>
+        <p class="lead">עדכונים במייל כשהחבילה מוכנה לאיסוף, כשהסטטוס משתנה או כשנותר פחות זמן לאיסוף. מתקינים במחשב ב-Google Sheets.</p>
       </div>
     </section>
 
@@ -54,9 +51,8 @@
       <div class="mode-grid">
         <article class="mode-card" aria-labelledby="automatic">
           <h3 id="automatic">מעקב אוטומטי לערכות מהאו״פ</h3>
-          <p>מאתר ב-Gmail הודעות על משלוחי האו״פ ושולח עדכונים כשהסטטוס משתנה או כשהמשלוח מוכן לאיסוף. פרטי הקורס יופיעו אם זוהו.</p>
+          <p>מאתר ב-Gmail הודעות משלוח מהאו״פ. העדכון כולל את פרטי הקורס כשאפשר לזהות אותם.</p>
           <p class="availability">הכלי נמצא בבדיקות</p>
-          <p class="status-note">נפרסם כאן קישור כשאפשר יהיה להתקין.</p>
           <details>
             <summary>איזו גישה ל-Gmail נדרשת?</summary>
             <p><code dir="ltr">gmail.readonly</code> מאפשרת לקרוא את כל תיבת Gmail. בפועל, הכלי מחפש רק הודעות מהשולח <bdi dir="ltr">do-not-reply@openu.ac.il</bdi> עם הנושא ״ערכת הלימוד שלך בדרכה אל סניף הדואר״, וקורא את הגוף רק אם שניהם מתאימים.</p>
@@ -73,9 +69,8 @@
 
         <article class="mode-card" aria-labelledby="manual">
           <h3 id="manual">מעקב ידני לפי מספר משלוח</h3>
-          <p>מזינים מספר מעקב פעם אחת ומקבלים עדכונים במייל. מתאים גם למשלוחים שאינם מהאו״פ, בלי הרשאת קריאה ל-Gmail.</p>
+          <p>מזינים מספר מעקב פעם אחת. מתאים גם למשלוחים מחוץ לאו״פ, בלי הרשאת קריאה ל-Gmail.</p>
           <p class="availability">הכלי נמצא בבדיקות</p>
-          <p class="status-note">נפרסם כאן קישור כשאפשר יהיה להתקין.</p>
           <details>
             <summary>איך מתקינים?</summary>
             <ol>
@@ -91,7 +86,6 @@
 
     <section id="updates" class="mode-section" aria-labelledby="updates-title">
       <h2 id="updates-title">עדכונים</h2>
-      <p>כאן נפרסם עדכונים וקישור לעותק החדש.</p>
       <details>
         <summary>איך עוברים לגרסה החדשה?</summary>
         <p>לפני שמתקינים את העותק החדש, צריך לכבות את המעקב בעותק הישן.</p>
@@ -131,7 +125,7 @@
         <summary>איך עוצרים את המעקב או מבטלים הרשאה?</summary>
         <p>בתפריט הגיליון בחרו <strong>כיבוי המעקב</strong> כדי לעצור, או <strong>כיבוי ומחיקת נתוני המעקב</strong> כדי למחוק. כדי לבטל הרשאה, היכנסו ל<a href="https://myaccount.google.com/connections">חיבורים בחשבון Google</a> והסירו את החיבור. כדי לחדש הרשאה, בחרו בדיקת התקנה בגיליון ואשרו רק הרשאות שמתאימות לכם.</p>
       </details>
-      <p>לא הסתדרתם? <a href="/parcel-alerts/support/">עברו לעמוד התמיכה באתר</a>.</p>
+      <p><a href="/parcel-alerts/support/">פנייה לתמיכה</a></p>
     </section>
   </main>
   <footer class="site-footer">
