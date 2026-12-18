@@ -5,22 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="עדכונים במייל על משלוחי ערכות לימוד מהאו״פ ועל משלוחים במעקב ידני.">
   <title>מעקב ערכות לימוד במייל</title>
-  <link rel="stylesheet" href="/assets/site.css">
-  <style>
-    .product-page .hero { grid-template-columns: 1fr; padding: clamp(1.5rem, 4vw, 3rem); }
-    .product-page .hero h1 { max-width: none; }
-    .mode-card .availability { margin-block: .75rem .4rem; color: var(--amber); font-weight: 700; }
-    .mode-card details, .faq details { border-block-start: 1px solid var(--line); padding-block: .75rem; }
-    .mode-card ol { margin-block-end: 0; padding-inline-start: 1.25rem; }
-    .mode-card li + li { margin-block-start: .35rem; }
-    .product-page summary { cursor: pointer; font-weight: 700; }
-    .product-page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .faq details p { margin-block: .5rem 0; }
-    .copy-query { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-inline-start: .4rem; padding: .3rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--accent); cursor: pointer; vertical-align: middle; }
-    .copy-query svg { width: 1.2rem; height: 1.2rem; }
-    .copy-query:hover { background: var(--accent-soft); }
-    .copy-status { display: inline-block; margin-inline-start: .4rem; color: var(--muted); }
-  </style>
+  <link rel="stylesheet" href="/parcel-alerts/parcel-alerts.css">
 </head>
 <body>
   <a class="skip-link" href="#content">מעבר לתוכן</a>
@@ -31,34 +16,41 @@
         מעקב ערכות לימוד במייל
       </a>
       <nav aria-label="מידע ותמיכה">
-        <a href="#updates">עדכונים</a>
-        <a href="/parcel-alerts/privacy/">מדיניות פרטיות</a>
-        <a href="/parcel-alerts/terms/">תנאי שימוש</a>
+        <a href="#modes">מסלולי מעקב</a>
+        <a href="#help">שאלות נפוצות</a>
         <a href="/parcel-alerts/support/">תמיכה</a>
       </nav>
     </div>
   </header>
   <main id="content" class="site-width product-page">
-    <section class="hero" aria-labelledby="product-title">
-      <div class="hero-copy">
+    <section class="intro" aria-labelledby="product-title">
+      <div>
         <h1 id="product-title">מעקב ערכות לימוד במייל</h1>
-        <p class="lead">עדכונים במייל כשהחבילה מוכנה לאיסוף, כשהסטטוס משתנה או כשנותר פחות זמן לאיסוף. מתקינים במחשב ב-Google Sheets.</p>
+        <p class="lead">מייל כשהחבילה מוכנה לאיסוף, כשהסטטוס משתנה או כשנותר פחות זמן לאסוף אותה.</p>
       </div>
+      <figure class="mail-example">
+        <figcaption>דוגמה להתראת איסוף</figcaption>
+        <div class="mail-subject">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <strong>ערכת הלימוד מוכנה לאיסוף</strong>
+        </div>
+        <p>החבילה מחכה בנקודת האיסוף.</p>
+      </figure>
     </section>
 
     <section class="mode-section" aria-labelledby="modes">
-      <h2 id="modes">בחירת מסלול</h2>
+      <h2 id="modes">מסלולי מעקב</h2>
       <div class="mode-grid">
         <article class="mode-card" aria-labelledby="automatic">
-          <h3 id="automatic">מעקב אוטומטי לערכות מהאו״פ</h3>
-          <p>מאתר ב-Gmail הודעות משלוח מהאו״פ. העדכון כולל את פרטי הקורס כשאפשר לזהות אותם.</p>
+          <h3 id="automatic">אוטומטי לערכות מהאו״פ</h3>
+          <p>מאתר הודעות משלוח ב-Gmail ומוסיף לעדכון את פרטי הקורס כשהם זמינים.</p>
           <p class="availability">הכלי נמצא בבדיקות</p>
           <details>
             <summary>איזו גישה ל-Gmail נדרשת?</summary>
             <p><code dir="ltr">gmail.readonly</code> מאפשרת לקרוא את כל תיבת Gmail. בפועל, הכלי מחפש רק הודעות מהשולח <bdi dir="ltr">do-not-reply@openu.ac.il</bdi> עם הנושא ״ערכת הלימוד שלך בדרכה אל סניף הדואר״, וקורא את הגוף רק אם שניהם מתאימים.</p>
           </details>
           <details>
-            <summary>איך מתקינים?</summary>
+            <summary>התקנה כשהמסלול ייפתח</summary>
             <ol>
               <li>פותחים את הקישור במחשב ובוחרים את חשבון Google שאליו מגיעים מיילי המשלוח.</li>
               <li>יוצרים עותק פרטי, בודקים את ההרשאות ובתפריט <strong>מעקב ערכות לימוד</strong> בוחרים <strong>1. בדיקת התקנה בחשבון שלי</strong>.</li>
@@ -68,11 +60,11 @@
         </article>
 
         <article class="mode-card" aria-labelledby="manual">
-          <h3 id="manual">מעקב ידני לפי מספר משלוח</h3>
-          <p>מזינים מספר מעקב פעם אחת. מתאים גם למשלוחים מחוץ לאו״פ, בלי הרשאת קריאה ל-Gmail.</p>
+          <h3 id="manual">ידני לפי מספר מעקב</h3>
+          <p>מזינים מספר מעקב פעם אחת. מתאים גם למשלוחים מחוץ לאו״פ, ללא גישת קריאה ל-Gmail.</p>
           <p class="availability">הכלי נמצא בבדיקות</p>
           <details>
-            <summary>איך מתקינים?</summary>
+            <summary>התקנה כשהמסלול ייפתח</summary>
             <ol>
               <li>פותחים את הקישור במחשב ויוצרים עותק פרטי בחשבון שבו רוצים לקבל עדכונים.</li>
               <li>בלשונית <strong>התחלה</strong>, מדביקים בתא <code dir="ltr">B11</code> את מספר המעקב. לדוגמה: <code dir="ltr">AA000000000IL</code>.</li>
@@ -84,9 +76,9 @@
       </div>
     </section>
 
-    <section id="updates" class="mode-section" aria-labelledby="updates-title">
-      <h2 id="updates-title">עדכונים</h2>
-      <details>
+    <section id="updates" class="guide-section" aria-labelledby="updates-title">
+      <h2 id="updates-title">עדכון גרסה</h2>
+      <details class="guide-item">
         <summary>איך עוברים לגרסה החדשה?</summary>
         <p>לפני שמתקינים את העותק החדש, צריך לכבות את המעקב בעותק הישן.</p>
         <p>לא מוצאים את הגיליון הישן? חפשו בשורת החיפוש במייל אחד מהנושאים האלה:</p>
@@ -103,7 +95,7 @@
       </details>
     </section>
 
-    <section class="mode-section faq" aria-labelledby="help">
+    <section class="guide-section faq" aria-labelledby="help">
       <h2 id="help">שאלות נפוצות</h2>
       <details>
         <summary>מתי אקבל מייל?</summary>
