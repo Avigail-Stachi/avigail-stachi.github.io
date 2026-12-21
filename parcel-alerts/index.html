@@ -26,7 +26,7 @@
     <section class="intro" aria-labelledby="product-title">
       <div>
         <h1 id="product-title">מעקב ערכות לימוד במייל</h1>
-        <p class="lead">מייל כשהחבילה מוכנה לאיסוף, כשהסטטוס משתנה או כשנותר פחות זמן לאסוף אותה.</p>
+        <p class="lead">עקבו אוטומטית אחרי ערכות לימוד מהאו״פ, או הזינו מספר מעקב של דואר ישראל. תקבלו מייל כשהחבילה מוכנה לאיסוף.</p>
       </div>
       <figure class="mail-example">
         <figcaption>דוגמה להתראת איסוף</figcaption>
@@ -50,11 +50,11 @@
             <p><code dir="ltr">gmail.readonly</code> מאפשרת לקרוא את כל תיבת Gmail. בפועל, הכלי מחפש רק הודעות מהשולח <bdi dir="ltr">do-not-reply@openu.ac.il</bdi> עם הנושא ״ערכת הלימוד שלך בדרכה אל סניף הדואר״, וקורא את הגוף רק אם שניהם מתאימים.</p>
           </details>
           <details>
-            <summary>התקנה כשהמסלול ייפתח</summary>
+            <summary>איך זה עובד?</summary>
             <ol>
-              <li>פותחים את הקישור במחשב ובוחרים את חשבון Google שאליו מגיעים מיילי המשלוח.</li>
-              <li>יוצרים עותק פרטי, בודקים את ההרשאות ובתפריט <strong>מעקב ערכות לימוד</strong> בוחרים <strong>1. בדיקת התקנה בחשבון שלי</strong>.</li>
-              <li>אחרי שמייל הבדיקה מגיע, בוחרים <strong>2. הפעלת מעקב אחרי קבלת מייל הבדיקה</strong>. בוחרים <strong>מצב המערכת</strong> כדי לוודא שהמעקב פעיל.</li>
+              <li>פותחים את המעקב האוטומטי עם חשבון Google שאליו מגיעים מיילי המשלוח מהאו״פ.</li>
+              <li>בודקים את ההרשאות ובוחרים <strong>הפעלת מעקב שעתי</strong>.</li>
+              <li>הכלי מזהה הודעות משלוח וממשיך לבדוק את הסטטוס גם אחרי שסוגרים את הדף.</li>
             </ol>
           </details>
         </article>
@@ -64,12 +64,11 @@
           <p>מזינים מספר מעקב פעם אחת. מתאים גם למשלוחים מחוץ לאו״פ, ללא גישת קריאה ל-Gmail.</p>
           <p class="availability">הכלי נמצא בבדיקות</p>
           <details>
-            <summary>התקנה כשהמסלול ייפתח</summary>
+            <summary>איך זה עובד?</summary>
             <ol>
-              <li>פותחים את הקישור במחשב ויוצרים עותק פרטי בחשבון שבו רוצים לקבל עדכונים.</li>
-              <li>בלשונית <strong>התחלה</strong>, מדביקים בתא <code dir="ltr">B11</code> את מספר המעקב. לדוגמה: <code dir="ltr">AA000000000IL</code>.</li>
-              <li>בתפריט <strong>מעקב משלוחים ידני</strong> בוחרים <strong>1. בדיקת התקנה</strong>. אחרי שמייל הבדיקה מגיע, בוחרים <strong>2. הפעלת בדיקה כל שעה</strong>.</li>
-              <li>כדי לבדוק שהמעקב פועל, בוחרים <strong>מצב המערכת</strong>.</li>
+              <li>פותחים את המעקב הידני עם חשבון Google שבו רוצים לקבל עדכונים.</li>
+              <li>מזינים מספר מעקב של דואר ישראל ובוחרים <strong>הפעלת מעקב</strong>.</li>
+              <li>כדי לעקוב אחרי משלוח נוסף, מזינים את המספר שלו ובוחרים <strong>הוספת משלוח</strong>.</li>
             </ol>
           </details>
         </article>
@@ -77,21 +76,10 @@
     </section>
 
     <section id="updates" class="guide-section" aria-labelledby="updates-title">
-      <h2 id="updates-title">עדכון גרסה</h2>
+      <h2 id="updates-title">מעבר ממעקב בגיליון</h2>
       <details class="guide-item">
-        <summary>איך עוברים לגרסה החדשה?</summary>
-        <p>לפני שמתקינים את העותק החדש, צריך לכבות את המעקב בעותק הישן.</p>
-        <p>לא מוצאים את הגיליון הישן? חפשו בשורת החיפוש במייל אחד מהנושאים האלה:</p>
-        <ul>
-          <li>אוטומטי: <code dir="rtl">מייל הבדיקה הגיע - נשאר רק להפעיל את המעקב</code> <button class="copy-query" type="button" aria-label="העתקת נושא האימייל האוטומטי" title="העתקת נושא האימייל האוטומטי" data-copy-query="מייל הבדיקה הגיע - נשאר רק להפעיל את המעקב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg></button><span class="copy-status" aria-live="polite"></span></li>
-          <li>ידני: <code dir="rtl">בדיקת המשלוח הצליחה - אפשר להפעיל את המעקב</code> <button class="copy-query" type="button" aria-label="העתקת נושא האימייל הידני" title="העתקת נושא האימייל הידני" data-copy-query="בדיקת המשלוח הצליחה - אפשר להפעיל את המעקב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"></path></svg></button><span class="copy-status" aria-live="polite"></span></li>
-        </ul>
-        <ol>
-          <li>פתחו את המייל ולחצו על הקישור <strong>הגיליון האישי</strong>.</li>
-          <li>בתפריט <strong>מעקב ערכות לימוד</strong> או <strong>מעקב משלוחים ידני</strong>, בחרו <strong>כיבוי המעקב</strong>.</li>
-          <li>חזרו לעמוד הזה, פתחו את קישור העותק החדש וצרו עותק פרטי. בדקו אותו ורק אז הפעילו את המעקב.</li>
-        </ol>
-        <p>היסטוריית המעקב נשארת בעותק הישן. במסלול הידני צריך להזין את מספרי המעקב מחדש בעותק החדש.</p>
+        <summary>כבר הפעלתי מעקב ב-Google Sheets. איך עוברים?</summary>
+        <p>לפני המעבר, פתחו את הגיליון הישן ובחרו <strong>כיבוי המעקב</strong> בתפריט שלו. כשהמסלול החדש ייפתח, הפעילו אותו בחשבון שלכם. במסלול הידני מזינים שוב את מספרי המעקב שעדיין רלוונטיים. ההיסטוריה נשארת בעותק הישן.</p>
       </details>
     </section>
 
@@ -99,23 +87,23 @@
       <h2 id="help">שאלות נפוצות</h2>
       <details>
         <summary>מתי אקבל מייל?</summary>
-        <p>הגיליון בודק בערך פעם בשעה, גם כשהוא סגור. יגיע מייל על שינוי סטטוס, ירידה בימי האיסוף, או אם החבילה כבר ממתינה לאיסוף בבדיקה הראשונה. אם הסטטוס והימים משתנים יחד, יגיע מייל אחד. בלי שינוי, אין תזכורת.</p>
+        <p>הכלי בודק בערך פעם בשעה, גם כשהדף סגור. יגיע מייל על שינוי סטטוס, ירידה בימי האיסוף, או אם החבילה כבר ממתינה לאיסוף בבדיקה הראשונה. אם הסטטוס והימים משתנים יחד, יגיע מייל אחד. בלי שינוי, אין תזכורת.</p>
       </details>
       <details>
-        <summary>לא רואים את התפריט?</summary>
-        <p>פתחו את העותק הפרטי בדפדפן במחשב, בחשבון שבו יצרתם אותו, ורעננו את הגיליון. התפריט לא מופיע באפליקציית Sheets בטלפון או באייפד.</p>
+        <summary>הדף לא נפתח?</summary>
+        <p>בדקו שנכנסתם לחשבון Google שבו הפעלתם את המעקב. אם כמה חשבונות מחוברים בדפדפן, פתחו חלון פרטי והתחברו רק לחשבון הרצוי.</p>
       </details>
       <details>
         <summary>לא הגיע מייל או שהמשלוח עוד לא מופיע?</summary>
-        <p>בדקו את <strong>מצב המערכת</strong> ואת <a href="https://mail.google.com/mail/#spam">תיקיית הספאם ב-Gmail</a>. אם המשלוח עדיין לא מופיע ב<a href="https://doar.israelpost.co.il/deliverytracking">אתר דואר ישראל</a>, חכו לעדכון מהדואר.</p>
+        <p>בדקו במסך המעקב שהמעקב פעיל, ובדקו גם את <a href="https://mail.google.com/mail/#spam">תיקיית הספאם ב-Gmail</a>. אם המשלוח עדיין לא מופיע ב<a href="https://doar.israelpost.co.il/deliverytracking">אתר דואר ישראל</a>, חכו לעדכון מהדואר.</p>
       </details>
       <details>
-        <summary>איך מוסיפים או מסירים משלוח ידני?</summary>
-        <p>כדי להוסיף, הדביקו מספר חדש בתא <code dir="ltr">B11</code> ובחרו <strong>הוספת מספר המעקב המוזן</strong>. ההודעה <strong>מספר המעקב נשמר</strong> מאשרת שהמספר נקלט. מסירה או החזרה מפסיקות את המעקב אחרי אותו משלוח. מחיקה מוקדמת דרך <strong>כיבוי ומחיקת נתוני המעקב</strong> מוחקת את כל המשלוחים בעותק.</p>
+        <summary>איך מוסיפים או מסיימים מעקב ידני?</summary>
+        <p>להוספת משלוח מזינים את המספר ובוחרים <strong>הוספת משלוח</strong>. כשדואר ישראל מסמן שהמשלוח נמסר או הוחזר, הבדיקות שלו מסתיימות. למחיקת כל המשלוחים ששמרתם בחרו <strong>כיבוי ומחיקת נתונים</strong>.</p>
       </details>
       <details>
         <summary>איך עוצרים את המעקב או מבטלים הרשאה?</summary>
-        <p>בתפריט הגיליון בחרו <strong>כיבוי המעקב</strong> כדי לעצור, או <strong>כיבוי ומחיקת נתוני המעקב</strong> כדי למחוק. כדי לבטל הרשאה, היכנסו ל<a href="https://myaccount.google.com/connections">חיבורים בחשבון Google</a> והסירו את החיבור. כדי לחדש הרשאה, בחרו בדיקת התקנה בגיליון ואשרו רק הרשאות שמתאימות לכם.</p>
+        <p>במסך המעקב בחרו <strong>כיבוי המעקב</strong> כדי לעצור את הבדיקות, או <strong>כיבוי ומחיקת נתונים</strong> כדי למחוק גם את נתוני המעקב השמורים. לביטול ההרשאה, הסירו את החיבור מתוך <a href="https://myaccount.google.com/connections">החיבורים בחשבון Google</a>.</p>
       </details>
       <p><a href="/parcel-alerts/support/">פנייה לתמיכה</a></p>
     </section>
@@ -129,44 +117,5 @@
       </nav>
     </div>
   </footer>
-  <script>
-    function copyQueryWithFallback(text) {
-      const field = document.createElement('textarea');
-      field.value = text;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.insetInlineStart = '0';
-      field.style.top = '0';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      try {
-        return document.execCommand('copy');
-      } catch (error) {
-        return false;
-      } finally {
-        field.remove();
-      }
-    }
-
-    document.querySelectorAll('.copy-query').forEach(button => {
-      button.addEventListener('click', async () => {
-        const status = button.parentElement.querySelector('.copy-status');
-        let copied = false;
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            await navigator.clipboard.writeText(button.dataset.copyQuery);
-            copied = true;
-          }
-        } catch (error) {
-          copied = false;
-        }
-        if (!copied) copied = copyQueryWithFallback(button.dataset.copyQuery);
-        status.textContent = copied
-          ? 'הנושא הועתק. הדביקו אותו בשורת החיפוש במייל.'
-          : 'לא הצלחנו להעתיק. אפשר לסמן את הנושא ולהעתיק אותו ידנית.';
-      });
-    });
-  </script>
 </body>
 </html>
